@@ -1,0 +1,227 @@
+/* --- 기본 및 공통 스타일 --- */
+:root {
+  --primary-color: #007bff;
+  --light-gray: #f4f4f4;
+  --dark-gray: #333;
+  --nav-height: 60px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--light-gray);
+  color: var(--dark-gray);
+  /* 하단 네비게이션 바 공간 확보 */
+  padding-bottom: var(--nav-height);
+}
+
+.container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+h1,
+h2 {
+  color: var(--dark-gray);
+}
+
+/* --- 하단 네비게이션 바 --- */
+.nav-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  background-color: #ffffff;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #888;
+  font-size: 12px;
+  flex-grow: 1;
+  height: 100%;
+}
+
+.nav-item .icon {
+  font-size: 24px;
+}
+
+/* 활성화된 탭 스타일 (예시) */
+.nav-item.active {
+  color: var(--primary-color);
+}
+
+/* --- 홈 (index.html) --- */
+.widget-grid {
+  display: grid;
+  gap: 15px;
+}
+
+.widget {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.widget:hover {
+  transform: translateY(-5px);
+}
+
+.widget h2 {
+  margin-top: 0;
+}
+
+#widget-quantity .count {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+/* --- 메뉴 모달 (Home) --- */
+.modal {
+  display: none; /* JS로 제어 */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-close {
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.menu-nav-btn {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* --- QR 스캔 (qr.html) --- */
+#qr-reader {
+  width: 100%;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #000; /* 카메라 로딩 전 배경 */
+}
+
+#qr-result {
+  margin-top: 15px;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* 결과 메시지 스타일 */
+#qr-result.success {
+  background-color: #d4edda;
+  color: #155724;
+}
+#qr-result.error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* --- 설정 (settings.html) --- */
+.settings-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-item,
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  text-align: left;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  box-sizing: border-box; /* padding 포함하여 width 100% */
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  text-align: center;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box; /* padding 포함 */
+}
+
+/* 로그인/회원가입 폼 숨기기/보이기 (JS로 제어) */
+.hidden {
+  display: none;
+}
